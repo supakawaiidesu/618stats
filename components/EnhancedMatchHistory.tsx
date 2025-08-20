@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { MatchSummary } from '@/lib/types';
 import { getChampionImageUrl, formatGameDuration, getTimeAgo } from '@/lib/riot-api';
 
@@ -26,6 +27,14 @@ const POSITION_ICONS: { [key: string]: string } = {
 };
 
 export default function EnhancedMatchHistory({ matches, loading, error }: EnhancedMatchHistoryProps) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const matchesPerPage = 20;
+  
+  const totalPages = Math.ceil(matches.length / matchesPerPage);
+  const startIndex = (currentPage - 1) * matchesPerPage;
+  const endIndex = startIndex + matchesPerPage;
+  const currentMatches = matches.slice(startIndex, endIndex);
+  
   if (loading) {
     return (
       <div className="space-y-3">
@@ -64,7 +73,33 @@ export default function EnhancedMatchHistory({ matches, loading, error }: Enhanc
 
   return (
     <div className="space-y-3">
-      {matches.map((match) => (
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-gray-400">
+          Showing {startIndex + 1}-{Math.min(endIndex, matches.length)} of {matches.length} matches
+        </p>
+        {totalPages > 1 && (
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+              disabled={currentPage === 1}
+              className="px-3 py-1 bg-gray-800 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-700 transition-colors"
+            >
+              Previous
+            </button>
+            <span className="text-gray-400">
+              Page {currentPage} of {totalPages}
+            </span>
+            <button
+              onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+              disabled={currentPage === totalPages}
+              className="px-3 py-1 bg-gray-800 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-700 transition-colors"
+            >
+              Next
+            </button>
+          </div>
+        )}
+      </div>
+      {currentMatches.map((match) => (
         <div
           key={match.matchId}
           className={`glass rounded-lg p-4 transition-all hover:scale-[1.01] ${

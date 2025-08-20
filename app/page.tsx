@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import OverviewDashboard from '@/components/OverviewDashboard';
 import EnhancedMatchHistory from '@/components/EnhancedMatchHistory';
 import EnhancedChampionStats from '@/components/EnhancedChampionStats';
 import ActivityHeatmapStyled from '@/components/ActivityHeatmapStyled';
@@ -239,58 +238,52 @@ export default function Home() {
 
       const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-      await delay(1000);
-      const matchesPromise = fetch(`/api/riot/matches?puuid=${summonerData.puuid}&count=10`)
-        .then(res => res.json())
-        .then(data => {
-          if (data.error) {
-            setErrors(prev => ({ ...prev, matches: data.error }));
-            setMatches([]);
-          } else {
-            setMatches(Array.isArray(data) ? data : []);
-          }
-          setLoadingStates(prev => ({ ...prev, matches: false }));
-        })
-        .catch(err => {
-          setErrors(prev => ({ ...prev, matches: err.message }));
-          setLoadingStates(prev => ({ ...prev, matches: false }));
-        });
+      // Sequential API calls with delays to respect rate limits
+      
+      // Wait before first API call
+      await delay(2000);
+      
+      // Fetch matches from local JSON file for development
+      try {
+        const matchesRes = await fetch('/matches.json');
+        const matchesData = await matchesRes.json();
+        setMatches(Array.isArray(matchesData) ? matchesData : []);
+      } catch (err) {
+        setErrors(prev => ({ ...prev, matches: err instanceof Error ? err.message : 'Failed to fetch matches' }));
+        setMatches([]);
+      }
+      setLoadingStates(prev => ({ ...prev, matches: false }));
 
-      await delay(5000);
-      const championsPromise = fetch(`/api/riot/champions?puuid=${summonerData.puuid}&count=20`)
-        .then(res => res.json())
-        .then(data => {
-          if (data.error) {
-            setErrors(prev => ({ ...prev, champions: data.error }));
-            setChampionStats([]);
-          } else {
-            setChampionStats(Array.isArray(data) ? data : []);
-          }
-          setLoadingStates(prev => ({ ...prev, champions: false }));
-        })
-        .catch(err => {
-          setErrors(prev => ({ ...prev, champions: err.message }));
-          setLoadingStates(prev => ({ ...prev, champions: false }));
-        });
+      // Small delay for UI responsiveness
+      await delay(100);
+      
+      // Fetch champion stats from local JSON file for development
+      try {
+        const championsRes = await fetch('/champions.json');
+        const championsData = await championsRes.json();
+        setChampionStats(Array.isArray(championsData) ? championsData : []);
+      } catch (err) {
+        setErrors(prev => ({ ...prev, champions: err instanceof Error ? err.message : 'Failed to fetch champions' }));
+        setChampionStats([]);
+      }
+      setLoadingStates(prev => ({ ...prev, champions: false }));
 
-      await delay(5000);
-      const rankedPromise = summonerData.id 
-        ? fetch(`/api/riot/rank?summonerId=${summonerData.id}`)
-            .then(res => res.json())
-            .then(data => {
-              setRankedInfo(Array.isArray(data) ? data : []);
-              setLoadingStates(prev => ({ ...prev, ranked: false }));
-            })
-            .catch(err => {
-              setErrors(prev => ({ ...prev, ranked: err.message }));
-              setLoadingStates(prev => ({ ...prev, ranked: false }));
-            })
-        : Promise.resolve().then(() => {
-            setRankedInfo([]);
-            setLoadingStates(prev => ({ ...prev, ranked: false }));
-          });
-
-      await Promise.all([matchesPromise, championsPromise, rankedPromise]);
+      // Wait before next API call
+      await delay(3000);
+      
+      // Fetch ranked info
+      if (summonerData.id) {
+        try {
+          const rankedRes = await fetch(`/api/riot/rank?summonerId=${summonerData.id}`);
+          const rankedData = await rankedRes.json();
+          setRankedInfo(Array.isArray(rankedData) ? rankedData : []);
+        } catch (err) {
+          setErrors(prev => ({ ...prev, ranked: err instanceof Error ? err.message : 'Failed to fetch rank' }));
+        }
+      } else {
+        setRankedInfo([]);
+      }
+      setLoadingStates(prev => ({ ...prev, ranked: false }));
     } catch (error) {
       setErrors(prev => ({ 
         ...prev, 

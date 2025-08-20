@@ -70,7 +70,19 @@ export async function getMatch(matchId: string): Promise<Match> {
 
 export async function getMatchHistory(puuid: string, count: number = 20): Promise<MatchSummary[]> {
   const matchIds = await getMatchIds(puuid, count);
-  const matches = await Promise.all(matchIds.map(id => getMatch(id)));
+  
+  // Process matches sequentially with delays to avoid rate limiting
+  const matches: Match[] = [];
+  
+  for (let i = 0; i < matchIds.length; i++) {
+    const match = await getMatch(matchIds[i]);
+    matches.push(match);
+    
+    // Add delay between each request (2 seconds for demo key)
+    if (i < matchIds.length - 1) {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+  }
   
   return matches.map(match => {
     const participant = match.info.participants.find(p => p.puuid === puuid);
@@ -104,7 +116,19 @@ export async function getMatchHistory(puuid: string, count: number = 20): Promis
 
 export async function getChampionStats(puuid: string, matchCount: number = 50): Promise<ChampionStats[]> {
   const matchIds = await getMatchIds(puuid, matchCount);
-  const matches = await Promise.all(matchIds.map(id => getMatch(id)));
+  
+  // Process matches sequentially with delays to avoid rate limiting
+  const matches: Match[] = [];
+  
+  for (let i = 0; i < matchIds.length; i++) {
+    const match = await getMatch(matchIds[i]);
+    matches.push(match);
+    
+    // Add delay between each request (2 seconds for demo key)
+    if (i < matchIds.length - 1) {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+  }
   
   const championMap = new Map<string, {
     games: Participant[];
