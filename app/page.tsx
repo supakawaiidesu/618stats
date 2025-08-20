@@ -132,7 +132,7 @@ const styles = {
   statLabel: {
     fontSize: '12px',
     color: '#596273',
-    textTransform: 'uppercase',
+    textTransform: 'uppercase' as const,
     letterSpacing: '0.5px',
     marginBottom: '8px'
   },
