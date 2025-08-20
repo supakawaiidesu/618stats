@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Mobalytics exact color scheme */
+  --background: #0a0e1a;
+  --background-secondary: #0f1923;
+  --card: #162033;
+  --card-hover: #1a2538;
+  --border: transparent;
+  --primary: #f2bf43;
+  --primary-hover: #d9a83a;
+  --secondary: #16b474;
+  --accent: #fc7c00;
+  --success: #16b474;
+  --danger: #e84057;
+  --warning: #f2bf43;
+  --muted: #596273;
+  --foreground: #ffffff;
+  --text-secondary: #9ca3b4;
+  --text-muted: #596273;
+  --purple-gradient: linear-gradient(135deg, #f2bf43 0%, #fc7c00 100%);
+  --rank-gradient: linear-gradient(135deg, #f2bf43 0%, #fc7c00 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Card Styles */
+.card {
+  background: var(--card);
+  border: none;
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.2s ease;
+}
+
+.card-hover:hover {
+  background: var(--card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(20, 21, 25, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: var(--purple-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Badge Styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.badge-primary {
+  background: rgba(242, 191, 67, 0.2);
+  color: #f2bf43;
+  border: none;
+}
+
+.badge-success {
+  background: rgba(22, 180, 116, 0.2);
+  color: #16b474;
+  border: none;
+}
+
+.badge-danger {
+  background: rgba(232, 64, 87, 0.2);
+  color: #e84057;
+  border: none;
+}
+
+.badge-warning {
+  background: rgba(242, 191, 67, 0.2);
+  color: #f2bf43;
+  border: none;
+}
+
+/* Activity Grid Styles */
+.activity-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--background-secondary);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.activity-cell:hover {
+  transform: scale(1.2);
+  border-color: var(--primary);
+}
+
+.activity-level-0 { background: var(--background-secondary); }
+.activity-level-1 { background: rgba(22, 180, 116, 0.2); }
+.activity-level-2 { background: rgba(22, 180, 116, 0.4); }
+.activity-level-3 { background: rgba(22, 180, 116, 0.6); }
+.activity-level-4 { background: rgba(22, 180, 116, 0.8); }
+.activity-level-5 { background: #16b474; }
+
+/* Win/Loss Grid */
+.win-cell {
+  background: #16b474;
+}
+
+.loss-cell {
+  background: #e84057;
+}
+
+/* Stat Card */
+.stat-card {
+  background: var(--card);
+  border: none;
+  border-radius: 6px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Progress Bars */
+.progress-bar {
+  height: 8px;
+  background: var(--background-secondary);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--purple-gradient);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Chart Styles */
+.chart-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* Role Icons */
+.role-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.role-top { background: rgba(255, 179, 26, 0.2); }
+.role-jungle { background: rgba(0, 200, 150, 0.2); }
+.role-mid { background: rgba(91, 76, 253, 0.2); }
+.role-adc { background: rgba(255, 70, 86, 0.2); }
+.role-support { background: rgba(0, 212, 231, 0.2); }
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: var(--card-hover);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Grid layouts */
+.stats-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+/* Rank Colors */
+.rank-iron { color: #5c5c5c; }
+.rank-bronze { color: #8b5a3c; }
+.rank-silver { color: #8fa3b0; }
+.rank-gold { color: #f0a500; }
+.rank-platinum { color: #00c896; }
+.rank-emerald { color: #00d4e7; }
+.rank-diamond { color: #5b4cfd; }
+.rank-master { color: #9d48e0; }
+.rank-grandmaster { color: #ff4656; }
+.rank-challenger { color: #ffb31a; }
